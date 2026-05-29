@@ -1,0 +1,126 @@
+# afla-desk .gitignore
+# last touched by me at god knows what hour — Reinholt pls don't judge
+
+# python garbage
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+.installed.cfg
+lib/
+lib64/
+
+# venv stuff
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# BUT WAIT — keep the .env.example so Fatima doesn't ask me again
+!.env.example
+
+# node (why do we even have node. why. CR-2291)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm/
+dist/
+.next/
+out/
+
+# secrets & keys — TODO: I should probably audit this whole repo before the NDA signing
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.yaml
+secrets.yml
+local_config.py
+config.local.*
+credentials.json
+service_account*.json
+*_secret*
+.secrets/
+
+# aflatoxin model artifacts — these are HUGE do not commit (learned this the hard way, 4.7GB, Nov 3)
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+*.onnx
+*.pt
+*.pth
+models/checkpoints/
+data/raw/
+data/interim/
+data/processed/
+sample_results/
+lab_uploads/tmp/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.project
+.classpath
+.settings/
+
+# coverage / test artifacts
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# logs — вообще не трогай
+logs/
+*.log
+afla_run_*.txt
+batch_export_*.csv
+
+# the cursed folder. DO NOT ASK. do not look inside. there was a reason once
+legacy_compat/
+# (JIRA-8827 — opened March 2024, still open, will never close)
+
+# docker leftovers
+.dockerignore.local
+docker-compose.override.yml
+
+# terraform (why do we have this either honestly)
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+
+# misc
+*.bak
+*.tmp
+*.orig
+scratch/
+wip_*
+old_*
+nope_*
+2023_archive/
+afl_test_marcin_DONT_COMMIT/
